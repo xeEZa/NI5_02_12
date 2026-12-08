@@ -3,6 +3,11 @@ from typing import Dict, List
 
 import json
 
+class AnnualReport(BaseModel):
+    year: int
+    total_income_pln: float
+    total_costs_pln: float
+    balance_pln: float
 
 class Parameters(BaseModel):
     apartments_json_path: str = 'data/apartments.json'

@@ -1,4 +1,4 @@
-from src.models import Apartment, Bill, Parameters, Tenant, TenantSettlement, Transfer, ApartmentSettlement
+from src.models import Apartment, Bill, Parameters, Tenant, TenantSettlement, Transfer, ApartmentSettlement, AnnualReport
 from typing import List, Tuple
 
 class Manager:
@@ -70,5 +70,23 @@ class Manager:
                 total_due_pln=apartment_settlement.total_due_pln / len(tenants_in_apartment)
             )
         for tenant in tenants_in_apartment ] 
+    def get_annual_report(self, year: int) -> AnnualReport:
+        total_costs = sum(
+            bill.amount_pln
+            for bill in self.bills
+            if bill.settlement_year == year
+        )
+        total_income = sum(
+            transfer.amount_pln
+            for transfer in self.transfers
+            if transfer.settlement_year == year
+        )
+
+        return AnnualReport(
+            year=year,
+            total_income_pln=total_income,
+            total_costs_pln=total_costs,
+            balance_pln=total_income - total_costs,
+        )
     
     
